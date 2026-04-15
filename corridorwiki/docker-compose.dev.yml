@@ -1,0 +1,16 @@
+version: '3.8'
+
+# ─── POC Local : uniquement PG + Redis ─────────────────────────
+# Usage : docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+# OSRM est optionnel et activé via le profil "routing"
+
+services:
+  postgres:
+    extends:
+      file: docker-compose.yml
+      service: postgres
+
+  redis:
+    extends:
+      file: docker-compose.yml
+      service: redis
